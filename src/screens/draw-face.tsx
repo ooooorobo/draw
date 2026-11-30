@@ -6,6 +6,7 @@ import checkLight from '../assets/icon-check-light.svg'
 import colorWheel from '../assets/color-wheel.png'
 import undoIcon from '../assets/icon-undo.svg'
 import { DrawEngine, type Tool } from '../draw/engine.ts'
+import { bindMagnifier } from '../draw/magnifier.ts'
 import { bindPointerInput, type PinchSample } from '../draw/pointer.ts'
 import type { Stroke } from '../draw/types.ts'
 import type { Artwork } from '../lib/relay-draw/api-v2.ts'
@@ -101,6 +102,7 @@ export function FaceBoard({
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const engineRef = useRef<DrawEngine | null>(null)
   const zoomRef = useRef<HTMLDivElement | null>(null)
+  const magnifierRef = useRef<HTMLCanvasElement | null>(null)
   /** 확대 상태는 제스처마다 바뀌므로 렌더를 거치지 않고 DOM에 바로 쓴다. */
   const viewRef = useRef<View>(IDENTITY)
   /** 확대돼 있으면 "원래 크기" 버튼을 보여준다. */
@@ -120,7 +122,8 @@ export function FaceBoard({
     const canvas = canvasRef.current
     const surface = cardRef.current
     const layer = zoomRef.current
-    if (!canvas || !surface || !layer) return
+    const magnifierView = magnifierRef.current
+    if (!canvas || !surface || !layer || !magnifierView) return
     const engine = new DrawEngine(canvas, template, defaultTool(), { background: null })
     engineRef.current = engine
     if (initialStrokes?.length) engine.loadStrokes(initialStrokes)
@@ -158,18 +161,24 @@ export function FaceBoard({
       applyView(clampView(next, surface.clientWidth, surface.clientHeight))
     }
 
+    const magnifier = bindMagnifier(magnifierView, surface, layer, () => engine.brushClientWidth())
+
     const unbind = bindPointerInput(surface, {
       onBegin: (s) => {
         engine.beginStroke(engine.clientToNorm(s.clientX, s.clientY), s.device, s.pressure, performance.now())
+        magnifier.track(s)
       },
       onExtend: (s) => {
         engine.extendStroke(engine.clientToNorm(s.clientX, s.clientY), s.pressure, performance.now())
+        magnifier.track(s)
       },
       onEnd: () => {
+        magnifier.hide()
         engine.endStroke()
         onStrokeCount(engine.strokeCount)
       },
       onCancel: () => {
+        magnifier.hide()
         engine.cancelStroke()
         onStrokeCount(engine.strokeCount)
       },
@@ -201,6 +210,7 @@ export function FaceBoard({
 
     return () => {
       unbind()
+      magnifier.hide()
       surface.removeEventListener('wheel', onWheel)
       window.clearTimeout(wheelTimer)
       engineRef.current = null
@@ -261,6 +271,7 @@ export function FaceBoard({
         style={{ left: poseLeft + geo.canvas.x * k, top: poseTop + geo.canvas.y * k }}
       />
       </div>
+      <canvas ref={magnifierRef} className="magnifier" hidden aria-hidden="true" />
       {zoomed && (
         <button type="button" className="draw-zoom-reset" onClick={resetZoom}>
           원래 크기

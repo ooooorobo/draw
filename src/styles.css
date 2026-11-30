@@ -825,6 +825,14 @@ button:disabled {
   line-height: 1.5;
 }
 
+/* 코너 미리보기. 위치·크기는 magnifier.ts가 쓴다. 그리는 손가락 이벤트를 가로채지 않는다. */
+.magnifier {
+  position: absolute;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--ink-strong), 0 2px 8px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+
 /* 얼굴 밖을 30% 어둡게. 그릴 곳이 얼굴 영역이라는 것만 남긴다. */
 .draw-dim {
   inset: 0;

@@ -215,6 +215,13 @@ export class DrawEngine {
     return { x: origin + v.x * span, y: origin + v.y * span }
   }
 
+  /** 현재 도구가 닿는 지름(화면 px). 필압·속도 변화는 빼고 기본 굵기만 본다. */
+  brushClientWidth(): number {
+    const rect = this.visible.getBoundingClientRect()
+    const width = this.tool.mode === 'erase' ? this.eraserRadius * 2 : this.tool.width
+    return width * this.box.span * (this.size > 0 ? rect.width / this.size : 1)
+  }
+
   /** 클라이언트 좌표 → 정규화 좌표. */
   clientToNorm(clientX: number, clientY: number): Vec {
     const rect = this.visible.getBoundingClientRect()
