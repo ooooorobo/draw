@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import heroBg from '../assets/bg-meadow.png'
 import cameraIcon from '../assets/icon-camera.svg'
+import titleLine1 from '../assets/title-line1.svg'
+import titleLine2 from '../assets/title-line2.svg'
 import { ADMIN_PASSWORD_MAX, ADMIN_PASSWORD_MIN } from '../lib/relay-draw/api-v2.ts'
 import { onCreateRoomError, onUploadError } from '../lib/relay-draw/errors.ts'
 import { useAction, useAsync } from '../lib/relay-draw/hooks.ts'
@@ -19,14 +21,14 @@ export function Start({ nav }: ScreenProps) {
   return (
     <Page variant="hero">
       <img className="hero-bg" src={heroBg} alt="" />
-      <h1 className="hero-title">
-        DRAWING
-        <br />
-        PARTY
-      </h1>
-      <Foot>
+      <div className="hero-main">
+        <h1 className="hero-title">
+          <img src={titleLine1} alt="이거 내" width={182} height={54} />
+          <img src={titleLine2} alt="그림이양" width={213} height={66} />
+        </h1>
         <Cta onClick={() => nav('N02')}>시작하기</Cta>
-      </Foot>
+      </div>
+      <p className="hero-contact">서비스 문의 official.googoo@gmail.com</p>
     </Page>
   )
 }

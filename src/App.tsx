@@ -19,7 +19,7 @@ import { INITIAL_FLOW, type FlowState, type ScreenId, type ScreenProps } from '.
 import { Cta, Foot, Page, Toast } from './screens/ui.tsx'
 
 /**
- * DRAWING PARTY — Figma 최종 디자인(MVP v4) 화면 라우터.
+ * 이거 내 그림이양 — Figma 최종 디자인(MVP v4) 화면 라우터.
  *
  * 첫 화면은 주소로 정한다(lib/relay-draw/entry.ts).
  *   방 링크 없음 → N01, 방 링크 → N04(가로 배경이면 N04L 레이아웃, 이미 참여했어도 N04),

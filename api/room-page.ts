@@ -15,7 +15,7 @@ interface RoomMeta {
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-const SITE_NAME = 'DRAWING PARTY'
+const SITE_NAME = '이거 내 그림이양'
 // 크롤러 응답 시간이 길어지면 미리보기 자체가 실패하므로 방 조회는 짧게 끊는다.
 const ROOM_TIMEOUT_MS = 2500
 

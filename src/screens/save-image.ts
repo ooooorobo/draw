@@ -39,7 +39,7 @@ export function useSaveImage(toast: ScreenProps['toast']) {
     setSaving(true)
     try {
       const blob = await renderSceneBlob(scene, { names })
-      downloadBlob(blob, `${title || 'drawing-party'}.png`)
+      downloadBlob(blob, `${title || '이거 내 그림이양'}.png`)
       track.imageSave()
       storeResult(scene, blob).catch(() => {})
     } catch {
