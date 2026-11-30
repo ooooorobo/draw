@@ -5,7 +5,6 @@ import { ApiError } from '../lib/relay-draw/api-client.ts'
 import { onAdminError, onLoadError } from '../lib/relay-draw/errors.ts'
 import { useAction, useAsync, useScene } from '../lib/relay-draw/hooks.ts'
 import { roomLink } from '../lib/relay-draw/entry.ts'
-import { createdRoomStore } from '../lib/relay-draw/storage.ts'
 import {
   assetUrl,
   deleteCharacters,
@@ -457,7 +456,7 @@ export function Result({ nav, flow, patch, toast }: ScreenProps) {
         </Cta>
         <Cta
           onClick={async () => {
-            const link = roomLink(room.roomId, createdRoomStore.get(room.roomId)?.roomUrl ?? window.location.href)
+            const link = roomLink(room.roomId)
             const result = await shareRoom(room.roomId, link, 'share').catch(() => null)
             if (result === 'copied') toast('링크를 복사했어요.')
           }}

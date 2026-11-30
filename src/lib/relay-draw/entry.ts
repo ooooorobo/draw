@@ -40,9 +40,9 @@ export function parseRoomRef(href: string = window.location.href): RoomRef {
   return candidates.some(Boolean) ? { invalid: true } : null
 }
 
-/** 공유용 링크. 서버 roomUrl을 그대로 쓰는 게 원칙이고, 없을 때만 현재 origin으로 만든다. */
-export function roomLink(roomId: string, roomUrl?: string): string {
-  return roomUrl ?? `${window.location.origin}/?room=${roomId}`
+/** 서버 roomUrl은 서버에 설정된 도메인을 따라가므로 쓰지 않는다. /rooms/:id는 api/room-page.ts가 OG를 채운다. */
+export function roomLink(roomId: string): string {
+  return `${window.location.origin}/rooms/${roomId}`
 }
 
 export type Entry =

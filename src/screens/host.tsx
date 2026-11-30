@@ -268,7 +268,7 @@ export function RoomCreated({ nav, flow, patch, toast }: ScreenProps) {
   const [entering, setEntering] = useState(false)
   if (!created || !preview) return <Missing />
 
-  const link = roomLink(created.roomId, created.roomUrl)
+  const link = roomLink(created.roomId)
   const share = async (mode: 'copy' | 'share') => {
     try {
       const result = await shareRoom(created.roomId, link, mode)
