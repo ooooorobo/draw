@@ -18,8 +18,8 @@ import { useElementSize } from './layout.ts'
 const PEN_COLORS = ['#222222', '#ED8178', '#F1C664', '#80B87C', '#78ACCF', '#A58BC0'] as const
 
 /** 펜 굵기 범위. 정규화 값(얼굴 칸 한 변 대비)이라 화면 크기와 무관하게 같은 두께다. */
-const PEN_MIN = 0.012
-const PEN_MAX = 0.07
+const PEN_MIN = 0.006
+const PEN_MAX = 0.04
 /** Figma 슬라이더 기본 위치(74 / 218). */
 const PEN_DEFAULT = 0.34
 
