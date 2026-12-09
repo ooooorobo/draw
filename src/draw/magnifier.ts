@@ -8,7 +8,7 @@ export const MAGNIFIER = {
   enabled: true,
   devices: ['touch'] as readonly InputDevice[],
   zoom: 2.5,
-  size: 44,
+  size: 80,
   /** 작은 화면에서 카드 폭 대비 최대 크기. */
   maxWidthRatio: 0.35,
   margin: 10,
