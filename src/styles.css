@@ -50,6 +50,9 @@
   --remain-ink: #681400;
 
   --page-x: 16px;
+
+  /* 넓은 화면(PC)에서 서비스 프레임 바깥에 까는 색. 프레임(--bg)보다 한 톤 어둡게. */
+  --outside: #e6dcb0;
 }
 
 * {
@@ -140,6 +143,23 @@ button:disabled {
    * 하단 CTA의 position: sticky가 문서 스크롤을 따라가지 못한다.
    */
   overflow-x: clip;
+}
+
+/*
+ * PC처럼 화면이 프레임보다 넓으면 바깥을 한 톤 어둡게 깔고 프레임에 그림자를 준다.
+ * 모바일(프레임이 화면을 꽉 채움)에서는 아무 변화 없다.
+ */
+@media (min-width: 480px) {
+  body {
+    background: var(--outside);
+  }
+
+  .page {
+    background: var(--bg);
+    box-shadow:
+      0 0 0 1.5px rgba(51, 51, 51, 0.12),
+      0 8px 40px rgba(81, 64, 48, 0.18);
+  }
 }
 
 /* N01: 배경이 화면 전체를 덮는다. */
