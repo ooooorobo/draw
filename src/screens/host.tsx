@@ -271,8 +271,12 @@ export function RoomCreated({ nav, flow, patch, toast }: ScreenProps) {
   const link = roomLink(created.roomId)
   const share = async (mode: 'copy' | 'share') => {
     try {
-      const result = await shareRoom(created.roomId, link, mode)
-      if (result === 'copied') toast('링크를 복사했어요.')
+      let preCopied = false
+      const result = await shareRoom(created.roomId, link, mode, () => {
+        preCopied = true
+        toast('링크를 복사했어요.')
+      })
+      if (result === 'copied' && !preCopied) toast('링크를 복사했어요.')
     } catch {
       toast('링크를 복사하지 못했어요.')
     }

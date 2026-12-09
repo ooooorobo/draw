@@ -457,8 +457,12 @@ export function Result({ nav, flow, patch, toast }: ScreenProps) {
         <Cta
           onClick={async () => {
             const link = roomLink(room.roomId)
-            const result = await shareRoom(room.roomId, link, 'share').catch(() => null)
-            if (result === 'copied') toast('링크를 복사했어요.')
+            let preCopied = false
+            const result = await shareRoom(room.roomId, link, 'share', () => {
+              preCopied = true
+              toast('링크를 복사했어요.')
+            }).catch(() => null)
+            if (result === 'copied' && !preCopied) toast('링크를 복사했어요.')
           }}
         >
           공유

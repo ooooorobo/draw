@@ -126,28 +126,53 @@ export async function createRoom(input: {
   return created
 }
 
+/** 터치 없는 환경(데스크톱)이면 true. */
+const isDesktop = typeof matchMedia !== 'undefined' && matchMedia('(pointer: fine)').matches
+
 /**
  * N03 "링크 복사"/"공유하기". Web Share가 있으면 공유 시트, 없으면 클립보드.
  * 공유 문구는 서버(share.message)를 쓴다. 반환: 실제로 한 동작.
+ *
+ * 데스크톱: 공유 시트에 "링크 복사"가 없으므로 먼저 클립보드에 복사하고
+ * onCopied를 호출한 뒤 공유 시트를 띄운다.
  */
-export async function shareRoom(roomId: string, roomUrl: string, mode: 'copy' | 'share'): Promise<'shared' | 'copied' | 'cancelled'> {
+export async function shareRoom(
+  roomId: string,
+  roomUrl: string,
+  mode: 'copy' | 'share',
+  onCopied?: () => void,
+): Promise<'shared' | 'copied' | 'cancelled'> {
   track(roomId, 'share_click', mode)
+
   if (mode === 'share' && navigator.share) {
+    // 데스크톱: 공유 시트 열기 전에 링크를 클립보드에 넣고 스낵바를 띄운다.
+    if (isDesktop) {
+      try {
+        await navigator.clipboard.writeText(roomUrl)
+        ga.linkShare('copied')
+        onCopied?.()
+      } catch { /* 클립보드 실패해도 공유 시트는 연다 */ }
+    }
+
     const text = await getApi()
       .share(roomId)
       .then((s) => s.message)
       .catch(() => undefined)
     try {
       await navigator.share({ url: roomUrl, text })
-      ga.linkShare('shared')
+      if (!isDesktop) ga.linkShare('shared')
       return 'shared'
     } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') return 'cancelled'
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        // 데스크톱은 이미 복사했으므로 copied로 처리한다.
+        return isDesktop ? 'copied' : 'cancelled'
+      }
       // 공유 시트 실패 시 복사로 대체한다.
     }
   }
   await navigator.clipboard.writeText(roomUrl)
   ga.linkShare('copied')
+  onCopied?.()
   return 'copied'
 }
 
