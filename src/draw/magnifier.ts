@@ -7,7 +7,7 @@ import type { InputDevice, InputSample } from './pointer.ts'
 export const MAGNIFIER = {
   enabled: true,
   devices: ['touch'] as readonly InputDevice[],
-  zoom: 2.5,
+  zoom: 1.8,
   size: 80,
   /** 작은 화면에서 카드 폭 대비 최대 크기. */
   maxWidthRatio: 0.35,
