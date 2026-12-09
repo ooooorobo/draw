@@ -156,7 +156,7 @@ export async function shareRoom(
 
     const text = await getApi()
       .share(roomId)
-      .then((s) => s.message)
+      .then((s) => s.message?.trim())
       .catch(() => undefined)
     try {
       await navigator.share({ url: roomUrl, text })
