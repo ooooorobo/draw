@@ -23,8 +23,8 @@ export function Start({ nav }: ScreenProps) {
       <img className="hero-bg" src={heroBg} alt="" />
       <div className="hero-main">
         <h1 className="hero-title">
-          <img src={titleLine1} alt="이거 내" width={273} height={81} />
-          <img src={titleLine2} alt="그림이양" width={320} height={99} />
+          <img src={titleLine1} alt="이거 내" width={182} height={54} />
+          <img src={titleLine2} alt="그림이양" width={213} height={66} />
         </h1>
         <Cta onClick={() => nav('N02')}>시작하기</Cta>
       </div>
