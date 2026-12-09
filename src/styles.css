@@ -811,7 +811,7 @@ button:disabled {
   position: relative;
   flex: 1;
   min-height: 0;
-  max-height: 200px;
+  max-height: 336px;
   border: 2px solid var(--ink-strong);
   border-radius: 8px;
   background: #fff;
